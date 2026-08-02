@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bhaskar — Java Full Stack Developer</title>
+<meta name="description" content="Portfolio of Bhaskar, a Java Full Stack Developer (MCA) working with Core Java, Spring Boot, MySQL and PL/SQL, and learning React." />
+<meta property="og:title" content="Bhaskar — Java Full Stack Developer" />
+<meta property="og:description" content="Core Java & OOP, Spring Boot REST APIs, MySQL and PL/SQL. Projects, skills and contact." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Palette: near-black canvas (#0b0b0c) + industrial orange (#ff4d0d)
+   Fonts:  Archivo (tight geometric headings) / Inter (body) /
+           JetBrains Mono (technical labels)
+   ============================================================ */
+:root{
+  --bg:#0b0b0c;
+  --surface:#141416;
+  --surface-2:#1b1b1e;
+  --line:#2a2a2e;
+  --text:#f4f4f5;
+  --muted:#a1a1aa;
+  --faint:#71717a;
+  --brand:#ff4d0d;
+  --brand-ink:#0b0b0c;
+  --radius:4px;
+  --maxw:1140px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Archivo",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* focus visibility (accessibility) */
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:2px}
+
+.skip{
+  position:absolute;left:12px;top:-60px;z-index:100;background:var(--brand);
+  color:var(--brand-ink);padding:10px 16px;font-weight:700;transition:top .2s var(--ease);
+}
+.skip:focus{top:12px}
+
+/* ---------- HEADER ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(11,11,12,.86);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--brand)}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{
+  text-decoration:none;font-size:.9rem;color:var(--muted);padding:10px 14px;
+  border-radius:var(--radius);transition:color .2s var(--ease),background .2s var(--ease);
+}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-cta{
+  background:var(--brand);color:var(--brand-ink)!important;font-weight:700;
+  padding:10px 18px!important;
+}
+.nav-cta:hover{background:#ff6a33!important}
+.menu-btn{
+  display:none;background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+  width:44px;height:44px;border-radius:var(--radius);cursor:pointer;align-items:center;justify-content:center;
+}
+.menu-btn svg{width:20px;height:20px}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.eyebrow{
+  display:inline-block;background:var(--brand);color:var(--brand-ink);
+  padding:5px 12px;font-weight:700;margin-bottom:18px;
+}
+.section-title{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:800;margin-bottom:12px}
+.section-sub{color:var(--muted);max-width:62ch;margin:0 0 42px}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:0;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(60% 70% at 85% 20%, rgba(255,77,13,.16), transparent 60%),
+    linear-gradient(180deg,transparent,rgba(255,77,13,.04));
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
+  padding:88px 0 96px;
+}
+.hello{
+  display:inline-block;background:var(--brand);color:var(--brand-ink);
+  font-weight:700;padding:6px 14px;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:900;margin-bottom:14px}
+.hero h1 .dot{color:var(--brand)}
+.hero-role{
+  font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(1.05rem,2.4vw,1.35rem);
+  color:var(--brand);margin:0 0 14px;
+}
+.hero-tag{color:var(--muted);max-width:52ch;margin:0 0 32px;font-size:1.03rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;
+  padding:14px 24px;border-radius:var(--radius);border:1px solid transparent;font-size:.95rem;
+  transition:transform .18s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{background:#ff6a33}
+.btn-ghost{border-color:var(--line);background:var(--surface);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn svg{width:16px;height:16px}
+
+/* code card in hero */
+.hero-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9);
+}
+.hero-card-bar{
+  display:flex;align-items:center;gap:7px;padding:12px 14px;
+  background:var(--surface-2);border-bottom:1px solid var(--line);
+}
+.dotb{width:10px;height:10px;border-radius:50%;background:#3f3f46}
+.dotb.on{background:var(--brand)}
+.hero-card-name{margin-left:8px;color:var(--faint)}
+.hero-card pre{
+  margin:0;padding:22px;font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.85;
+  color:#d4d4d8;overflow-x:auto;
+}
+.k{color:var(--brand)}.s{color:#9ae6b4}.c{color:#71717a}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:26px 20px;border-right:1px solid var(--line);text-align:center}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Archivo",sans-serif;font-size:1.7rem;font-weight:900;color:var(--brand)}
+.stat span{color:var(--faint);font-size:.85rem}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about p{color:var(--muted);margin:0 0 16px}
+.path{list-style:none;margin:0;padding:0}
+.path li{
+  position:relative;padding:0 0 22px 34px;border-left:2px solid var(--line);margin-left:8px;
+}
+.path li:last-child{border-left-color:transparent;padding-bottom:0}
+.path li::before{
+  content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;
+  background:var(--brand);border:3px solid var(--bg);
+}
+.path b{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:1.02rem}
+.path small{color:var(--faint);font-size:.86rem}
+/* "currently learning" — intentionally lighter + smaller than completed steps */
+.path li.now::before{background:var(--surface-2);border:3px solid var(--line)}
+.path li.now b{font-size:.9rem;font-weight:600;color:var(--faint);opacity:.85}
+.path li.now small{font-size:.78rem;opacity:.7}
+
+/* ---------- SKILLS ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.skill-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px;
+  transition:border-color .2s var(--ease),transform .2s var(--ease);
+}
+.skill-card:hover{border-color:var(--brand);transform:translateY(-3px)}
+.skill-card h3{font-size:1.08rem;margin-bottom:4px}
+.skill-card .mono{color:var(--brand);display:block;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chip{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-size:.83rem;color:var(--text);
+}
+.chip.todo{
+  background:transparent;border:1px dashed var(--brand);color:var(--brand);
+  opacity:.62;font-style:italic;
+}
+.skill-card:hover .chip.todo{opacity:.85}
+
+/* ---------- PROJECTS ---------- */
+.proj-block{margin-bottom:52px}
+.proj-block:last-child{margin-bottom:0}
+.proj-head{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:22px;border-bottom:1px solid var(--line);
+}
+.proj-head h3{font-size:1.35rem;font-weight:800}
+.proj-head p{margin:0;color:var(--faint);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px;
+  display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+  transition:border-color .2s var(--ease),transform .2s var(--ease);
+}
+.card::after{
+  content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--brand);
+  transition:width .3s var(--ease);
+}
+.card:hover{border-color:#3a3a40;transform:translateY(-3px)}
+.card:hover::after{width:100%}
+.card h4{font-size:1.12rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.tag{
+  font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:3px;padding:4px 8px;color:var(--faint);
+}
+.card-links{display:flex;gap:16px;margin-top:auto;padding-top:6px}
+.card-links a{
+  font-weight:700;font-size:.87rem;color:var(--brand);text-decoration:none;
+  border-bottom:1px solid transparent;transition:border-color .2s var(--ease);
+}
+.card-links a:hover{border-bottom-color:var(--brand)}
+.badge{
+  align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.12em;
+  background:var(--brand);color:var(--brand-ink);padding:4px 9px;font-weight:700;border-radius:3px;
+}
+.card.planned{border-style:dashed;background:transparent}
+.card.planned h4{color:var(--muted)}
+.badge.plan{background:transparent;border:1px dashed var(--brand);color:var(--brand)}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.contact-card{
+  display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;padding:20px;text-decoration:none;
+  transition:border-color .2s var(--ease),transform .2s var(--ease);
+}
+.contact-card:hover{border-color:var(--brand);transform:translateY(-3px)}
+.ic{
+  flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:var(--radius);
+  background:var(--surface-2);color:var(--brand);
+}
+.ic svg{width:19px;height:19px}
+.contact-card b{display:block;font-family:"Archivo",sans-serif;font-size:.95rem}
+.contact-card span{color:var(--faint);font-size:.85rem;word-break:break-all}
+
+footer{padding:34px 0;color:var(--faint);font-size:.86rem}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* ---------- SCROLL REVEAL (moderate) ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:64px 0 72px}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .menu-btn{display:flex}
+  .nav-links{
+    position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 18px;display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 6px;font-size:1rem}
+  .nav-cta{text-align:center;margin-top:8px}
+  section{padding:68px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+  .btn:hover,.card:hover,.skill-card:hover,.contact-card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Bhask<span>a</span>r<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <!-- EDIT: replace with your resume file/link (e.g. resume.pdf placed next to index.html) -->
+      <li><a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hello mono">Hello, I am</p>
+        <h1>Bhaskar<span class="dot">.</span></h1>
+        <p class="hero-role">Java Full Stack Developer</p>
+        <p class="hero-tag">MCA graduate building secure Spring Boot REST APIs with role-based access, backed by solid Core Java, OOP and SQL fundamentals — and currently learning React.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects">
+            View Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <!-- EDIT: replace with your GitHub profile URL -->
+          <a class="btn btn-ghost" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+          <!-- EDIT: replace with your resume file/link -->
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-card-bar">
+          <span class="dotb on"></span><span class="dotb"></span><span class="dotb"></span>
+          <span class="hero-card-name mono">Developer.java</span>
+        </div>
+<pre><code><span class="c">// current focus</span>
+<span class="k">public class</span> Developer {
+  <span class="k">String</span> name  = <span class="s">"Bhaskar"</span>;
+  <span class="k">String</span> role  = <span class="s">"Java Full Stack"</span>;
+  <span class="k">String</span>[] core = {
+     <span class="s">"Core Java"</span>, <span class="s">"OOP"</span>,
+     <span class="s">"Spring Boot"</span>, <span class="s">"MySQL"</span>,
+     <span class="s">"PL/SQL"</span>
+  };
+  <span class="k">String</span> learning = <span class="s">"React"</span>;
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding-inline:0">
+      <div class="stats">
+        <div class="stat"><b>MCA</b><span>Postgraduate</span></div>
+        <div class="stat"><b>5</b><span>Projects built</span></div>
+        <div class="stat"><b>2</b><span>Planned projects</span></div>
+        <div class="stat"><b>Java</b><span>Primary stack</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about reveal">
+        <p class="eyebrow mono">About</p>
+        <h2 class="section-title">A backend-leaning developer with front-end roots</h2>
+        <p>I'm Bhaskar, a Java Full Stack Developer who completed an MCA. I started on the front end with HTML, CSS and Bootstrap, then moved into Core Java and object-oriented design, and now spend most of my time writing Spring Boot REST APIs backed by MySQL and PL/SQL.</p>
+        <p>My strongest work so far is a Spring Boot application with role-based access control and JWT authentication. Alongside that I'm building React fundamentals so I can take a project end to end.</p>
+      </div>
+      <div class="reveal">
+        <p class="mono" style="color:var(--brand);margin-bottom:18px">Learning path</p>
+        <ol class="path">
+          <li><b>Foundations</b><small>HTML, CSS, Bootstrap</small></li>
+          <li><b>Core Java &amp; OOP</b><small>Classes, inheritance, collections, exceptions</small></li>
+          <li><b>Spring Boot &amp; SQL</b><small>REST APIs, JWT, RBAC, MySQL, PL/SQL</small></li>
+          <li class="now"><b>Currently learning — React basics + a dedicated database project</b><small>In progress, not shipped yet</small></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow mono reveal">Skills</p>
+      <h2 class="section-title reveal">What I work with</h2>
+      <p class="section-sub reveal">Solid chips are topics I've actually worked with. Dashed chips are placeholders for me to fill in as I get confident — <strong>EDIT</strong> them in the HTML.</p>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal">
+          <h3>Core Java</h3><span class="mono">01</span>
+          <ul class="chips">
+            <li class="chip">OOP</li>
+            <li class="chip">Collections</li>
+            <li class="chip">Exception Handling</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Multithreading</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. String Pool</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3>Spring Boot</h3><span class="mono">02</span>
+          <ul class="chips">
+            <li class="chip">REST APIs</li>
+            <li class="chip">JWT Auth</li>
+            <li class="chip">RBAC</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Spring Data JPA</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Dependency Injection</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3>Database</h3><span class="mono">03</span>
+          <ul class="chips">
+            <li class="chip">MySQL (Joins, Subqueries)</li>
+            <li class="chip">PL/SQL (CTE, Stored Procedures)</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Triggers</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Normalization</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3>Frontend</h3><span class="mono">04</span>
+          <ul class="chips">
+            <li class="chip">HTML5</li>
+            <li class="chip">CSS3</li>
+            <li class="chip">JavaScript (DOM/ES6)</li>
+            <li class="chip">Bootstrap</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. React Hooks</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Flexbox/Grid</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3>Tools</h3><span class="mono">05</span>
+          <ul class="chips">
+            <li class="chip">Git</li>
+            <li class="chip">GitHub</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Postman</li>
+            <!-- EDIT: replace this placeholder chip with a real topic you know -->
+            <li class="chip todo">+ add topic e.g. Maven</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow mono reveal">Projects</p>
+      <h2 class="section-title reveal">Grouped by what they actually are</h2>
+      <p class="section-sub reveal">Each group is labelled honestly — console applications are described as console applications, and unbuilt work is marked NOT BUILT YET.</p>
+
+      <!-- a) Backend -->
+      <div class="proj-block reveal">
+        <div class="proj-head"><h3>a. Backend / Spring Boot</h3><p>Server-side application with a database</p></div>
+        <div class="cards">
+          <article class="card">
+            <span class="badge">Built</span>
+            <h4>Secure Privilege-Based Data Sharing</h4>
+            <p>A Spring Boot application where users share data under role-based access control. Authentication uses JWT, authorisation is enforced per privilege level, and data is persisted in MySQL.</p>
+            <ul class="tags"><li class="tag">Spring Boot</li><li class="tag">RBAC</li><li class="tag">JWT</li><li class="tag">MySQL</li></ul>
+            <div class="card-links">
+              <!-- EDIT: replace with this project's GitHub repo URL -->
+              <a href="https://github.com/your-username/secure-data-sharing" target="_blank" rel="noopener">Source code →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- b) Core Java -->
+      <div class="proj-block reveal">
+        <div class="proj-head"><h3>b. Core Java / OOP</h3><p>Console-based applications — no web layer and no database server</p></div>
+        <div class="cards">
+          <article class="card">
+            <span class="badge">Built</span>
+            <h4>Library Management System</h4>
+            <p>Console application for issuing and returning books. Built to practise OOP: abstraction over item types with polymorphic behaviour, inheritance and encapsulated state.</p>
+            <ul class="tags"><li class="tag">Java</li><li class="tag">OOP</li><li class="tag">Polymorphism</li><li class="tag">Console</li></ul>
+            <div class="card-links">
+              <!-- EDIT: replace with this project's GitHub repo URL -->
+              <a href="https://github.com/your-username/library-management" target="_blank" rel="noopener">Source code →</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="badge">Built</span>
+            <h4>Loan Banking App</h4>
+            <p>Console application modelling loan accounts and repayments. Focused on custom and built-in exception handling for invalid amounts, insufficient balance and bad input.</p>
+            <ul class="tags"><li class="tag">Java</li><li class="tag">OOP</li><li class="tag">Exceptions</li><li class="tag">Console</li></ul>
+            <div class="card-links">
+              <!-- EDIT: replace with this project's GitHub repo URL -->
+              <a href="https://github.com/your-username/loan-banking-app" target="_blank" rel="noopener">Source code →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- c) Frontend -->
+      <div class="proj-block reveal">
+        <div class="proj-head"><h3>c. Frontend</h3><p>Static, client-side websites — no backend</p></div>
+        <div class="cards">
+          <article class="card">
+            <span class="badge">Built</span>
+            <h4>DriveX — Automotive Site</h4>
+            <p>Multi-section automotive website built with hand-written HTML and CSS, with vanilla JavaScript for interactive UI behaviour. Responsive across mobile and desktop.</p>
+            <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li></ul>
+            <div class="card-links">
+              <!-- EDIT: replace with this project's GitHub repo URL -->
+              <a href="https://github.com/your-username/drivex" target="_blank" rel="noopener">Source code →</a>
+              <!-- EDIT: replace with the live demo URL, or delete this link -->
+              <a href="#" target="_blank" rel="noopener">Live demo →</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="badge">Built</span>
+            <h4>F1 Teams Page</h4>
+            <p>Formula 1 teams showcase page laid out with the Bootstrap grid and components, styled with custom CSS on top.</p>
+            <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">Bootstrap</li></ul>
+            <div class="card-links">
+              <!-- EDIT: replace with this project's GitHub repo URL -->
+              <a href="https://github.com/your-username/f1-teams" target="_blank" rel="noopener">Source code →</a>
+              <!-- EDIT: replace with the live demo URL, or delete this link -->
+              <a href="#" target="_blank" rel="noopener">Live demo →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- d) Database -->
+      <div class="proj-block reveal">
+        <div class="proj-head"><h3>d. Database</h3><p>Planned work</p></div>
+        <div class="cards">
+          <article class="card planned">
+            <span class="badge plan">Not built yet</span>
+            <h4>Dedicated SQL / PL-SQL project</h4>
+            <p>Planned: a schema-first project covering normalised table design, complex joins and subqueries, CTEs, stored procedures and triggers. Nothing has been implemented yet.</p>
+            <ul class="tags"><li class="tag">MySQL</li><li class="tag">PL/SQL</li><li class="tag">Planned</li></ul>
+            <!-- EDIT: once built, add the repo link here in a .card-links div and change the badge to "Built" -->
+          </article>
+        </div>
+      </div>
+
+      <!-- e) Full Stack -->
+      <div class="proj-block reveal">
+        <div class="proj-head"><h3>e. Full Stack App</h3><p>Planned work</p></div>
+        <div class="cards">
+          <article class="card planned">
+            <span class="badge plan">Not built yet</span>
+            <h4>React + Spring Boot end-to-end app</h4>
+            <p>Planned: a React front end consuming a secured Spring Boot REST API with a MySQL database. I have not built this yet — it's the next project on my list, once React fundamentals are solid.</p>
+            <ul class="tags"><li class="tag">React</li><li class="tag">Spring Boot</li><li class="tag">MySQL</li><li class="tag">Planned</li></ul>
+            <!-- EDIT: once built, add the repo/demo links here and change the badge to "Built" -->
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" style="border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow mono reveal">Contact</p>
+      <h2 class="section-title reveal">Open to Java developer roles</h2>
+      <p class="section-sub reveal">The quickest way to reach me is email. I'm happy to walk through any project in detail.</p>
+      <div class="contact-grid">
+        <!-- EDIT: replace with your real email address (in both href and text) -->
+        <a class="contact-card reveal" href="mailto:your.email@example.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+          <span><b>Email</b><span>your.email@example.com</span></span>
+        </a>
+        <!-- EDIT: replace with your real phone number (in both href and text) -->
+        <a class="contact-card reveal" href="tel:+910000000000">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <span><b>Phone</b><span>+91 00000 00000</span></span>
+        </a>
+        <!-- EDIT: replace with your GitHub profile URL and username -->
+        <a class="contact-card reveal" href="https://github.com/your-username" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+          <span><b>GitHub</b><span>github.com/your-username</span></span>
+        </a>
+        <!-- EDIT: replace with your LinkedIn profile URL and handle -->
+        <a class="contact-card reveal" href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM10 9h3.8v1.7h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></span>
+          <span><b>LinkedIn</b><span>linkedin.com/in/your-handle</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Bhaskar — Java Full Stack Developer</span>
+    <span class="mono">Built with plain HTML, CSS &amp; JavaScript</span>
+  </div>
+</footer>
+
+<script>
+  // 1) Mobile menu toggle with aria-expanded kept in sync.
+  var btn = document.getElementById('menuBtn');
+  var links = document.getElementById('navLinks');
+  btn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  // Close the menu after tapping a link on mobile.
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    }
+  });
+
+  // 2) Scroll reveal via IntersectionObserver; skipped entirely if the
+  //    visitor prefers reduced motion.
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target); // reveal once, then stop observing
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // 3) Footer year.
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
