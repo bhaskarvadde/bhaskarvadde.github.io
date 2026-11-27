@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Bhaskar — Java Full Stack Developer</title>
-<meta name="description" content="Portfolio of Bhaskar, a Java Full Stack Developer (MCA) working with Core Java, Spring Boot, MySQL and PL/SQL, and learning React." />
-<meta property="og:title" content="Bhaskar — Java Full Stack Developer" />
-<meta property="og:description" content="Core Java & OOP, Spring Boot REST APIs, MySQL and PL/SQL. Projects, skills and contact." />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-<style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <title>Bhaskar Vadde — Java Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Bhaskar Vadde, Java Full Stack Developer working with Java, Spring Boot, React, REST APIs and MySQL." />
+  <meta property="og:title" content="Bhaskar Vadde — Java Full Stack Developer" />
+  <meta property="og:description" content="Java, Spring Boot, React, REST APIs and full-stack projects." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+
 /* ============================================================
    DESIGN TOKENS
    Palette: near-black canvas (#0b0b0c) + industrial orange (#ff4d0d)
@@ -166,11 +167,6 @@ section{padding:96px 0;border-bottom:1px solid var(--line)}
 }
 .path b{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:1.02rem}
 .path small{color:var(--faint);font-size:.86rem}
-/* "currently learning" — intentionally lighter + smaller than completed steps */
-.path li.now::before{background:var(--surface-2);border:3px solid var(--line)}
-.path li.now b{font-size:.9rem;font-weight:600;color:var(--faint);opacity:.85}
-.path li.now small{font-size:.78rem;opacity:.7}
-
 /* ---------- SKILLS ---------- */
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .skill-card{
@@ -185,11 +181,7 @@ section{padding:96px 0;border-bottom:1px solid var(--line)}
   background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
   padding:6px 13px;font-size:.83rem;color:var(--text);
 }
-.chip.todo{
-  background:transparent;border:1px dashed var(--brand);color:var(--brand);
-  opacity:.62;font-style:italic;
-}
-.skill-card:hover .chip.todo{opacity:.85}
+
 
 /* ---------- PROJECTS ---------- */
 .proj-block{margin-bottom:52px}
@@ -229,9 +221,7 @@ section{padding:96px 0;border-bottom:1px solid var(--line)}
   align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.12em;
   background:var(--brand);color:var(--brand-ink);padding:4px 9px;font-weight:700;border-radius:3px;
 }
-.card.planned{border-style:dashed;background:transparent}
-.card.planned h4{color:var(--muted)}
-.badge.plan{background:transparent;border:1px dashed var(--brand);color:var(--brand)}
+
 
 /* ---------- CONTACT ---------- */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
@@ -279,310 +269,277 @@ footer{padding:34px 0;color:var(--faint);font-size:.86rem}
   .reveal{opacity:1;transform:none}
   .btn:hover,.card:hover,.skill-card:hover,.contact-card:hover{transform:none}
 }
-</style>
+
+/* Additional resume sections */
+.experience-list{display:grid;gap:18px}
+.experience-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px}
+.experience-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.experience-top h3{font-size:1.12rem}
+.experience-top span{color:var(--faint);font-size:.86rem}
+.experience-card p{color:var(--muted);margin:8px 0}
+.experience-card ul{color:var(--muted);padding-left:20px;margin:12px 0 0}
+.experience-card li{margin:7px 0}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.edu-card{background:var(--surface);border:1px solid var(--line);padding:24px;border-radius:6px}
+.edu-card h3{font-size:1.08rem;margin-bottom:8px}
+.edu-card p{color:var(--muted);margin:4px 0}
+.project-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.project-links a{font-weight:700;font-size:.87rem;color:var(--brand);text-decoration:none}
+.project-links a:hover{text-decoration:underline}
+.section-kicker{color:var(--brand);margin:0 0 14px}
+.hero-tag strong{color:var(--text)}
+@media(max-width:900px){.experience-top{display:block}.experience-top span{display:block;margin-top:5px}}
+
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap nav">
-    <a class="logo" href="#top">Bhask<span>a</span>r<span>.</span></a>
+    <a class="logo" href="#top" aria-label="Bhaskar home">Bhask<span>a</span>r<span>.</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
-      <!-- EDIT: replace with your resume file/link (e.g. resume.pdf placed next to index.html) -->
-      <li><a class="nav-cta" href="Bhaskar Dev Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li><a class="nav-cta" href="V_Bhaskar.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </div>
 </header>
 
 <main id="main">
-
-  <!-- ================= HERO ================= -->
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
         <p class="hello mono">Hello, I am</p>
         <h1>Bhaskar Vadde<span class="dot">.</span></h1>
         <p class="hero-role">Java Full Stack Developer</p>
-        <p class="hero-tag">MCA graduate building secure Spring Boot REST APIs with role-based access, backed by solid Core Java, OOP and SQL fundamentals — and currently learning React.</p>
+        <p class="hero-tag">MCA, Osmania University (2024–2026). I build full-stack applications using <strong>Java, Spring Boot, React and MySQL</strong>, with a focus on secure REST APIs and reliable backend functionality.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#projects">
-            View Projects
+          <a class="btn btn-primary" href="#projects">View Projects
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <!-- EDIT: replace with your GitHub profile URL -->
           <a class="btn btn-ghost" href="https://github.com/bhaskarvadde" target="_blank" rel="noopener">GitHub</a>
-          <!-- EDIT: replace with your resume file/link -->
-          <a class="btn btn-ghost" href="Bhaskar Dev Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="btn btn-ghost" href="V_Bhaskar.pdf" target="_blank" rel="noopener">View Resume</a>
         </div>
       </div>
-
-      <div class="hero-card" aria-hidden="true">
+      <div class="hero-card" aria-label="Technology profile">
         <div class="hero-card-bar">
           <span class="dotb on"></span><span class="dotb"></span><span class="dotb"></span>
           <span class="hero-card-name mono">Developer.java</span>
         </div>
-<pre><code><span class="c">// current focus</span>
+<pre><code><span class="c">// developer profile</span>
 <span class="k">public class</span> Developer {
-  <span class="k">String</span> name  = <span class="s">"Bhaskar"</span>;
-  <span class="k">String</span> role  = <span class="s">"Java Full Stack"</span>;
-  <span class="k">String</span>[] core = {
-     <span class="s">"Core Java"</span>, <span class="s">"OOP"</span>,
-     <span class="s">"Spring Boot"</span>, <span class="s">"MySQL"</span>,
-     <span class="s">"PL/SQL"</span>
+  <span class="k">String</span> name = <span class="s">"Bhaskar Vadde"</span>;
+  <span class="k">String</span> role = <span class="s">"Java Full Stack"</span>;
+
+  <span class="k">String</span>[] stack = {
+    <span class="s">"Core Java"</span>, <span class="s">"Spring Boot"</span>,
+    <span class="s">"React"</span>, <span class="s">"MySQL"</span>,
+    <span class="s">"REST APIs"</span>
   };
-  <span class="k">String</span> learning = <span class="s">"React"</span>;
+
+  <span class="k">String</span> focus =
+    <span class="s">"Building useful software"</span>;
 }</code></pre>
       </div>
     </div>
-
     <div class="wrap" style="padding-inline:0">
       <div class="stats">
-        <div class="stat"><b>MCA</b><span>Postgraduate</span></div>
-        <div class="stat"><b>5</b><span>Projects built</span></div>
-        <div class="stat"><b>2</b><span>Planned projects</span></div>
-        <div class="stat"><b>Java</b><span>Primary stack</span></div>
+        <div class="stat"><b>MCA</b><span>Osmania University</span></div>
+        <div class="stat"><b>2</b><span>Internship experiences</span></div>
+        <div class="stat"><b>2</b><span>Featured projects</span></div>
+        <div class="stat"><b>Java</b><span>Primary technology</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
   <section id="about">
     <div class="wrap about-grid">
       <div class="about reveal">
         <p class="eyebrow mono">About</p>
-        <h2 class="section-title">A backend-leaning developer with front-end roots</h2>
-        <p>I'm Bhaskar, a Java Full Stack Developer who completed an MCA. I started on the front end with HTML, CSS and Bootstrap, then moved into Core Java and object-oriented design, and now spend most of my time writing Spring Boot REST APIs backed by MySQL and PL/SQL.</p>
-        <p>My strongest work so far is a Spring Boot application with role-based access control and JWT authentication. Alongside that I'm building React fundamentals so I can take a project end to end.</p>
+        <h2 class="section-title">Building practical full-stack applications</h2>
+        <p>I'm Bhaskar, a Java Full Stack Developer with an MCA from Osmania University. My technical work spans Core Java, Spring Boot, REST API development, Spring Security, MySQL and React.</p>
+        <p>Through my internships and projects, I've worked on backend services, authentication and authorization, frontend-backend integration, and collaborative development. I enjoy understanding a problem, planning an implementation and turning it into a working application.</p>
       </div>
       <div class="reveal">
-        <p class="mono" style="color:var(--brand);margin-bottom:18px">Learning path</p>
+        <p class="mono" style="color:var(--brand);margin-bottom:18px">What I bring</p>
         <ol class="path">
-          <li><b>Foundations</b><small>HTML, CSS, Bootstrap</small></li>
-          <li><b>Core Java &amp; OOP</b><small>Classes, inheritance, collections, exceptions</small></li>
-          <li><b>Spring Boot &amp; SQL</b><small>REST APIs, JWT, RBAC, MySQL, PL/SQL</small></li>
-          <li class="now"><b>Currently learning — React basics + a dedicated database project</b><small>In progress, not shipped yet</small></li>
+          <li><b>Backend development</b><small>Java, Spring Boot, Spring MVC, Spring Data JPA and Hibernate</small></li>
+          <li><b>Secure application development</b><small>Spring Security, JWT, BCrypt and role-based access control</small></li>
+          <li><b>Frontend development</b><small>React, JavaScript, HTML, CSS and Bootstrap</small></li>
+          <li><b>Development workflow</b><small>Git, GitHub, Maven, Postman and Swagger</small></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- ================= SKILLS ================= -->
   <section id="skills">
     <div class="wrap">
-      <p class="eyebrow mono reveal">Skills</p>
-      <h2 class="section-title reveal">What I work with</h2>
-      <p class="section-sub reveal">Solid chips are topics I've actually worked with. Dashed chips are placeholders for me to fill in as I get confident — <strong>EDIT</strong> them in the HTML.</p>
-
+      <p class="eyebrow mono reveal">Technical skills</p>
+      <h2 class="section-title reveal">Technologies I work with</h2>
+      <p class="section-sub reveal">A summary of the languages, frameworks and tools included in my development experience.</p>
       <div class="skill-grid">
         <article class="skill-card reveal">
-          <h3>Core Java</h3><span class="mono">01</span>
+          <h3>Programming</h3><span class="mono">01</span>
           <ul class="chips">
-            <li class="chip">OOP</li>
-            <li class="chip">Collections</li>
-            <li class="chip">Exception Handling</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Multithreading</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. String Pool</li>
+            <li class="chip">Java</li><li class="chip">SQL</li>
+            <li class="chip">OOP</li><li class="chip">Collections</li>
+            <li class="chip">Exception Handling</li><li class="chip">Multithreading</li>
+            <li class="chip">Java 8 Features</li>
           </ul>
         </article>
-
         <article class="skill-card reveal">
-          <h3>Spring Boot</h3><span class="mono">02</span>
+          <h3>Backend</h3><span class="mono">02</span>
           <ul class="chips">
-            <li class="chip">REST APIs</li>
-            <li class="chip">JWT Auth</li>
-            <li class="chip">RBAC</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Spring Data JPA</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Dependency Injection</li>
+            <li class="chip">Spring Boot</li><li class="chip">Spring MVC</li>
+            <li class="chip">Spring Data JPA</li><li class="chip">Hibernate</li>
+            <li class="chip">REST APIs</li><li class="chip">Spring Security</li>
+            <li class="chip">JWT</li><li class="chip">BCrypt</li>
           </ul>
         </article>
-
         <article class="skill-card reveal">
-          <h3>Database</h3><span class="mono">03</span>
+          <h3>Frontend</h3><span class="mono">03</span>
           <ul class="chips">
-            <li class="chip">MySQL (Joins, Subqueries)</li>
-            <li class="chip">PL/SQL (CTE, Stored Procedures)</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Triggers</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Normalization</li>
-          </ul>
-        </article>
-
-        <article class="skill-card reveal">
-          <h3>Frontend</h3><span class="mono">04</span>
-          <ul class="chips">
-            <li class="chip">HTML5</li>
-            <li class="chip">CSS3</li>
-            <li class="chip">JavaScript (DOM/ES6)</li>
+            <li class="chip">React</li><li class="chip">JavaScript</li>
+            <li class="chip">HTML5</li><li class="chip">CSS3</li>
             <li class="chip">Bootstrap</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. React Hooks</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Flexbox/Grid</li>
           </ul>
         </article>
-
         <article class="skill-card reveal">
-          <h3>Tools</h3><span class="mono">05</span>
+          <h3>Database &amp; Architecture</h3><span class="mono">04</span>
           <ul class="chips">
-            <li class="chip">Git</li>
-            <li class="chip">GitHub</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Postman</li>
-            <!-- EDIT: replace this placeholder chip with a real topic you know -->
-            <li class="chip todo">+ add topic e.g. Maven</li>
+            <li class="chip">MySQL</li><li class="chip">MVC Architecture</li>
+            <li class="chip">Layered Architecture</li><li class="chip">HTTP &amp; JSON</li>
+          </ul>
+        </article>
+        <article class="skill-card reveal">
+          <h3>Tools &amp; API workflow</h3><span class="mono">05</span>
+          <ul class="chips">
+            <li class="chip">Git</li><li class="chip">GitHub</li>
+            <li class="chip">Maven</li><li class="chip">Postman</li>
+            <li class="chip">Swagger / OpenAPI</li>
           </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= PROJECTS ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow mono reveal">Experience</p>
+      <h2 class="section-title reveal">Internship experience</h2>
+      <p class="section-sub reveal">Hands-on experience across backend development, frontend integration and team-based project work.</p>
+      <div class="experience-list">
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><h3>Java Backend Developer Intern — Infosys Springboard</h3><span>Real Estate Due Diligence Agent · Virtual</span></div>
+            <span>Aug 2026 – Oct 2026</span>
+          </div>
+          <ul>
+            <li>Developed backend REST APIs for a real estate due diligence platform supporting property verification and risk assessment.</li>
+            <li>Implemented JWT-based authentication and role-based access control using Spring Security and BCrypt.</li>
+            <li>Integrated the Geoapify API for property address validation and processing.</li>
+            <li>Worked on property data aggregation and risk assessment covering ownership, tax history, zoning, flood risk, permits and environmental information.</li>
+            <li>Implemented PDF and Excel report generation for due diligence results.</li>
+          </ul>
+          <ul class="tags" style="margin-top:16px"><li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">Spring MVC</li><li class="tag">REST APIs</li><li class="tag">React</li></ul>
+        </article>
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><h3>Full Stack Developer Intern — Vvcube Consultancy Services</h3><span>On-site</span></div>
+            <span>Jan 2026 – Jun 2026</span>
+          </div>
+          <ul>
+            <li>Completed hands-on training in frontend and backend development, including React fundamentals such as components, props and state.</li>
+            <li>Practised Java and Spring Boot backend development, REST API creation and MySQL/SQL database operations.</li>
+            <li>Built responsive interfaces and practised integrating frontend applications with backend REST APIs.</li>
+            <li>Developed small web projects using HTML, CSS and Bootstrap.</li>
+          </ul>
+          <ul class="tags" style="margin-top:16px"><li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">React</li><li class="tag">MySQL</li><li class="tag">JavaScript</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="projects">
     <div class="wrap">
       <p class="eyebrow mono reveal">Projects</p>
-      <h2 class="section-title reveal">Grouped by what they actually are</h2>
-      <p class="section-sub reveal">Each group is labelled honestly — console applications are described as console applications, and unbuilt work is marked NOT BUILT YET.</p>
-
-      <!-- a) Backend -->
-      <div class="proj-block reveal">
-        <div class="proj-head"><h3>a. Backend / Spring Boot</h3><p>Server-side application with a database</p></div>
-        <div class="cards">
-          <article class="card">
-            <span class="badge">Built</span>
-            <h4>Secure Privilege-Based Data Sharing</h4>
-            <p>A Spring Boot application where users share data under role-based access control. Authentication uses JWT, authorisation is enforced per privilege level, and data is persisted in MySQL.</p>
-            <ul class="tags"><li class="tag">Spring Boot</li><li class="tag">RBAC</li><li class="tag">JWT</li><li class="tag">MySQL</li></ul>
-            <div class="card-links">
-              <!-- EDIT: replace with this project's GitHub repo URL -->
-              <a href="https://github.com/your-username/secure-data-sharing" target="_blank" rel="noopener">Source code →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- b) Core Java -->
-      <div class="proj-block reveal">
-        <div class="proj-head"><h3>b. Core Java / OOP</h3><p>Console-based applications — no web layer and no database server</p></div>
-        <div class="cards">
-          <article class="card">
-            <span class="badge">Built</span>
-            <h4>Library Management System</h4>
-            <p>Console application for issuing and returning books. Built to practise OOP: abstraction over item types with polymorphic behaviour, inheritance and encapsulated state.</p>
-            <ul class="tags"><li class="tag">Java</li><li class="tag">OOP</li><li class="tag">Polymorphism</li><li class="tag">Console</li></ul>
-            <div class="card-links">
-              <!-- EDIT: replace with this project's GitHub repo URL -->
-              <a href="https://github.com/your-username/library-management" target="_blank" rel="noopener">Source code →</a>
-            </div>
-          </article>
-          <article class="card">
-            <span class="badge">Built</span>
-            <h4>Loan Banking App</h4>
-            <p>Console application modelling loan accounts and repayments. Focused on custom and built-in exception handling for invalid amounts, insufficient balance and bad input.</p>
-            <ul class="tags"><li class="tag">Java</li><li class="tag">OOP</li><li class="tag">Exceptions</li><li class="tag">Console</li></ul>
-            <div class="card-links">
-              <!-- EDIT: replace with this project's GitHub repo URL -->
-              <a href="https://github.com/your-username/loan-banking-app" target="_blank" rel="noopener">Source code →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- c) Frontend -->
-      <div class="proj-block reveal">
-        <div class="proj-head"><h3>c. Frontend</h3><p>Static, client-side websites — no backend</p></div>
-        <div class="cards">
-          <article class="card">
-            <span class="badge">Built</span>
-            <h4>DriveX — Automotive Site</h4>
-            <p>Multi-section automotive website built with hand-written HTML and CSS, with vanilla JavaScript for interactive UI behaviour. Responsive across mobile and desktop.</p>
-            <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li></ul>
-            <div class="card-links">
-              <!-- EDIT: replace with this project's GitHub repo URL -->
-              <a href="https://github.com/your-username/drivex" target="_blank" rel="noopener">Source code →</a>
-              <!-- EDIT: replace with the live demo URL, or delete this link -->
-              <a href="#" target="_blank" rel="noopener">Live demo →</a>
-            </div>
-          </article>
-          <article class="card">
-            <span class="badge">Built</span>
-            <h4>F1 Teams Page</h4>
-            <p>Formula 1 teams showcase page laid out with the Bootstrap grid and components, styled with custom CSS on top.</p>
-            <ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">Bootstrap</li></ul>
-            <div class="card-links">
-              <!-- EDIT: replace with this project's GitHub repo URL -->
-              <a href="https://github.com/your-username/f1-teams" target="_blank" rel="noopener">Source code →</a>
-              <!-- EDIT: replace with the live demo URL, or delete this link -->
-              <a href="#" target="_blank" rel="noopener">Live demo →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- d) Database -->
-      <div class="proj-block reveal">
-        <div class="proj-head"><h3>d. Database</h3><p>Planned work</p></div>
-        <div class="cards">
-          <article class="card planned">
-            <span class="badge plan">Not built yet</span>
-            <h4>Dedicated SQL / PL-SQL project</h4>
-            <p>Planned: a schema-first project covering normalised table design, complex joins and subqueries, CTEs, stored procedures and triggers. Nothing has been implemented yet.</p>
-            <ul class="tags"><li class="tag">MySQL</li><li class="tag">PL/SQL</li><li class="tag">Planned</li></ul>
-            <!-- EDIT: once built, add the repo link here in a .card-links div and change the badge to "Built" -->
-          </article>
-        </div>
-      </div>
-
-      <!-- e) Full Stack -->
-      <div class="proj-block reveal">
-        <div class="proj-head"><h3>e. Full Stack App</h3><p>Planned work</p></div>
-        <div class="cards">
-          <article class="card planned">
-            <span class="badge plan">Not built yet</span>
-            <h4>React + Spring Boot end-to-end app</h4>
-            <p>Planned: a React front end consuming a secured Spring Boot REST API with a MySQL database. I have not built this yet — it's the next project on my list, once React fundamentals are solid.</p>
-            <ul class="tags"><li class="tag">React</li><li class="tag">Spring Boot</li><li class="tag">MySQL</li><li class="tag">Planned</li></ul>
-            <!-- EDIT: once built, add the repo/demo links here and change the badge to "Built" -->
-          </article>
-        </div>
+      <h2 class="section-title reveal">Selected work</h2>
+      <p class="section-sub reveal">Full-stack projects demonstrating backend development, frontend integration and application functionality.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="badge">Live project</span>
+          <h4>RealtimeBid — Real-Time Auction Platform</h4>
+          <p>A full-stack auction platform with a layered Spring Boot REST backend and a responsive React frontend. Includes stateless JWT authentication, protected routes, real-time bid updates and auction lifecycle management.</p>
+          <p>Handled concurrent bidding with optimistic locking using <strong>@Version</strong> and retry logic, validated with a 10-thread concurrency test. Also implemented an anti-sniping rule, scheduled auction closure, winner selection, Bean Validation and global exception handling.</p>
+          <ul class="tags"><li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">Spring Security</li><li class="tag">JWT</li><li class="tag">MySQL</li><li class="tag">React</li><li class="tag">WebSocket / STOMP</li><li class="tag">JUnit / Mockito</li></ul>
+          <div class="project-links">
+            <a href="https://realtimebid.vercel.app" target="_blank" rel="noopener">Live application →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="badge">Live project</span>
+          <h4>TalentSphere — AI-Powered Recruitment Platform</h4>
+          <p>A team hackathon project designed to simplify the recruitment process through an AI-powered platform. Contributed to backend development using Java and Spring Boot by implementing REST APIs.</p>
+          <p>Collaborated with team members on LLM integration, API integration, debugging and frontend-backend coordination during the hackathon.</p>
+          <ul class="tags"><li class="tag">Java</li><li class="tag">Spring Boot</li><li class="tag">React</li><li class="tag">REST APIs</li><li class="tag">LLM Integration</li></ul>
+          <div class="project-links">
+            <a href="https://talentsphere-ai-sigma.vercel.app" target="_blank" rel="noopener">Live application →</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
+  <section id="education">
+    <div class="wrap">
+      <p class="eyebrow mono reveal">Education &amp; certifications</p>
+      <h2 class="section-title reveal">Education</h2>
+      <div class="edu-grid">
+        <article class="edu-card reveal">
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p>Osmania University</p>
+          <p>Manpower Development College</p>
+          <p>2024 – 2026</p>
+        </article>
+      </div>
+      <h3 class="section-title reveal" style="font-size:1.45rem;margin:38px 0 18px">Certifications</h3>
+      <div class="edu-grid">
+        <article class="edu-card reveal"><h3>Programming Using Java</h3><p>Infosys Springboard</p></article>
+        <article class="edu-card reveal"><h3>Database Management System (DBMS)</h3><p>Infosys Springboard</p></article>
+      </div>
+      <div class="about reveal" style="margin-top:38px">
+        <p class="mono section-kicker">Industry exposure</p>
+        <p>Participated in industry visits to PEGA and Microsoft, interacting with software developers, SDEs, Product Managers, directors and marketing leads. Discussed technical concepts, software development and product engineering with industry professionals.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" style="border-bottom:1px solid var(--line)">
     <div class="wrap">
       <p class="eyebrow mono reveal">Contact</p>
-      <h2 class="section-title reveal">Open to Java developer roles</h2>
-      <p class="section-sub reveal">The quickest way to reach me is email. I'm happy to walk through any project in detail.</p>
+      <h2 class="section-title reveal">Let's connect</h2>
+      <p class="section-sub reveal">Open to Java Full Stack Developer opportunities. Feel free to reach out to discuss my work or potential opportunities.</p>
       <div class="contact-grid">
-        <!-- EDIT: replace with your real email address (in both href and text) -->
         <a class="contact-card reveal" href="mailto:bhaskarvadde.dev@gmail.com">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
           <span><b>Email</b><span>bhaskarvadde.dev@gmail.com</span></span>
         </a>
-        <!-- EDIT: replace with your real phone number (in both href and text) -->
         <a class="contact-card reveal" href="tel:+917993393695">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
           <span><b>Phone</b><span>+91 79933 93695</span></span>
         </a>
-        <!-- EDIT: replace with your GitHub profile URL and username -->
         <a class="contact-card reveal" href="https://github.com/bhaskarvadde" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
           <span><b>GitHub</b><span>github.com/bhaskarvadde</span></span>
         </a>
-        <!-- EDIT: replace with your LinkedIn profile URL and handle -->
         <a class="contact-card reveal" href="https://www.linkedin.com/in/thebhaskarvadde" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM10 9h3.8v1.7h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></span>
           <span><b>LinkedIn</b><span>linkedin.com/in/thebhaskarvadde</span></span>
@@ -594,48 +551,41 @@ footer{padding:34px 0;color:var(--faint);font-size:.86rem}
 
 <footer>
   <div class="wrap foot">
-    <span>© <span id="year">2026</span> Bhaskar Vadde— Java Full Stack Developer</span>
-    <span class="mono">Built with plain HTML, CSS &amp; JavaScript</span>
+    <span>© <span id="year">2026</span> Bhaskar Vadde — Java Full Stack Developer</span>
+    <span class="mono">Java · Spring Boot · React</span>
   </div>
 </footer>
 
 <script>
-  // 1) Mobile menu toggle with aria-expanded kept in sync.
-  var btn = document.getElementById('menuBtn');
-  var links = document.getElementById('navLinks');
-  btn.addEventListener('click', function () {
-    var open = links.classList.toggle('open');
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  // Close the menu after tapping a link on mobile.
-  links.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') {
+  links.addEventListener('click', (event) => {
+    if (event.target.tagName === 'A') {
       links.classList.remove('open');
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-label', 'Open menu');
     }
   });
-
-  // 2) Scroll reveal via IntersectionObserver; skipped entirely if the
-  //    visitor prefers reduced motion.
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealItems = document.querySelectorAll('.reveal');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('in'));
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('in');
-          io.unobserve(entry.target); // reveal once, then stop observing
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(function (el) { io.observe(el); });
+    revealItems.forEach((item) => observer.observe(item));
   }
-
-  // 3) Footer year.
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
