@@ -23,4 +23,4 @@ My personal portfolio website showcasing my skills, internship experience, proje
 
 - [LinkedIn](https://linkedin.com/in/thebhaskarvadde)
 - [GitHub](https://github.com/bhaskarvadde)
-- Email: bhaskarvadde.dev@gmail.com
+- Email: bhaskarvadde.dev@gmail.com 
